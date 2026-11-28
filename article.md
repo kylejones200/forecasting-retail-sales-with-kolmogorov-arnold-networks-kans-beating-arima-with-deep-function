@@ -21,13 +21,15 @@ We use the monthly U.S. Retail Sales Excluding Food Services index (RSXFS) from 
 KANs are universal approximators based on univariate decomposition. Our simple model trains over 100 epochs using the past 12 months of retail sales
 
 ```python
+import torch
+import torch.nn as nn
 class KolmogorovArnoldNetwork(nn.Module):
     def __init__(self, input_dim, hidden_dim, output_dim):
         super().__init__()
         self.decomposition = nn.Linear(input_dim, hidden_dim)
         self.aggregation = nn.Linear(hidden_dim, output_dim)
 
-def forward(self, x):
+    def forward(self, x):
         h = torch.tanh(self.decomposition(x))
         return self.aggregation(h)
 ```
@@ -38,7 +40,7 @@ ARIMA is the gold standard in time series forecasting.
 
 ```python
 from statsmodels.tsa.arima.model import ARIMA
-model_arima = ARIMA(train_values, order=(5, 1, 0)).fit()
+model_arima = ARIMA(train_raw, order=(5, 1, 0)).fit()
 ```
 
 It models autoregression, differencing, and moving averages --- but doesn't handle non-linear relationships directly.
@@ -117,12 +119,12 @@ def make_lagged(series, window):
     return np.array(X), np.array(y)
 
 # Split
-split = series.index[-(window + prediction_length)]
+split = series.index[-(prediction_length + 1)]
 train_raw, test_raw = series[series.index <= split], series[series.index > split]
 train_norm, test_norm = norm_series[norm_series.index <= split], norm_series[norm_series.index > split]
 
 X_train, y_train = make_lagged(train_norm, window)
-X_test, y_test = make_lagged(test_norm, window)
+X_test, y_test = make_lagged(norm_series[-(window + prediction_length):], window)
 
 X_train_t = torch.tensor(X_train, dtype=torch.float32)
 y_train_t = torch.tensor(y_train, dtype=torch.float32).unsqueeze(1)
