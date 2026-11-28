@@ -14,29 +14,12 @@ In this project, we apply KANs to a real-world time series forecasting task usin
 
 Medium article: [Forecasting Retail Sales with Kolmogorov-Arnold Networks (KANs): Beating ARIMA with Deep Function Learning](https://medium.com/@kylejones_47003/forecasting-retail-sales-with-kolmogorov-arnold-networks-kans-beating-arima-with-deep-function-40c3f8d07fb2)
 
-## Project Structure
+## How to run
 
-```
-.
-├── README.md           # This file
-├── main.py            # Main entry point
-├── config.yaml        # Configuration file
-├── requirements.txt   # Python dependencies
-├── src/               # Core functions
-│   ├── core.py        # Forecasting functions
-│   └── plotting.py    # Tufte-style plotting utilities
-├── tests/             # Unit tests
-├── data/              # Data files
-└── images/            # Generated plots and figures
-```
-
-## Configuration
-
-Edit `config.yaml` to customize:
-- Data source or synthetic generation
-- Date and sales columns
-- Model parameters (lag, train_size)
-- Output settings
+The code for this project is in the article itself (`article.md`, the post as published). Copy its code
+blocks into a script or notebook and run them in order. Beyond the packages in `pyproject.toml`, the
+article code imports torch, statsmodels, pandas-datareader (FRED data, network access), pykan (`kan`) and
+chronos-forecasting (`chronos`).
 
 ## KANs (Kolmogorov-Arnold Networks)
 
@@ -47,7 +30,6 @@ KANs are a new type of neural network:
 
 ## Caveats
 
-- By default, generates synthetic sales data.
 - Full KAN implementation requires additional dependencies.
 - Model performance depends on data quality and preprocessing.
 
